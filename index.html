@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Blog App</title>
+<link rel="stylesheet" href="{{ url_for('send_css', path='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, {{ user }}!</h1>
+    <a href="{{ url_for('logout') }}" style="float:right;">Logout</a>
+    <h2>My Simple Blog</h2>
+    <form id="postForm">
+      <input type="text" id="title" placeholder="Post Title" required />
+      <textarea id="content" rows="5" placeholder="Write your post content here..." required></textarea>
+      <button type="submit">Add Post</button>
+    </form>
+    <div id="postsContainer"></div>
+  </div>
+
+  <script src="{{ url_for('send_js', path='script.js') }}"></script>
+</body>
+</html>
